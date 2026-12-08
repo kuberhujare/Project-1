@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101124" />
+  <title>Contact — Hello Studio</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #101124; color: #f7f5ff; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; background: radial-gradient(ellipse at 18% 22%, rgba(106,83,255,.22), transparent 38%), radial-gradient(ellipse at 83% 78%, rgba(0,220,190,.16), transparent 36%), #101124; }
+    .page { width: min(100% - 2rem, 1000px); min-height: 100vh; margin: auto; display: flex; flex-direction: column; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0; gap: 1rem; }
+    .brand { color: #f7f5ff; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
+    .links { display: flex; gap: .4rem; }
+    .links a { color: #b5b5ce; text-decoration: none; padding: .65rem .9rem; border-radius: 999px; font-size: .92rem; transition: .2s ease; }
+    .links a:hover, .links a[aria-current="page"] { color: #fff; background: rgba(255,255,255,.09); }
+    main { flex: 1; display: grid; place-items: center; padding: 3rem 0; }
+    .card { width: min(100%, 780px); padding: clamp(2rem,7vw,5rem); border: 1px solid rgba(255,255,255,.18); border-radius: 32px; background: linear-gradient(145deg,rgba(30,31,58,.82),rgba(20,23,43,.73)); box-shadow: 0 30px 100px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12); backdrop-filter: blur(24px); }
+    .eyebrow { display: inline-flex; gap: .55rem; margin: 0 0 1.25rem; padding: .55rem .85rem; border: 1px solid rgba(255,255,255,.13); border-radius: 999px; color: #c8c6e4; background: rgba(255,255,255,.05); font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .spark { color: #72ead5; }
+    h1 { margin: 0; font-size: clamp(2.8rem,8vw,5.5rem); line-height: 1; letter-spacing: -.07em; }
+    h1 span { color: transparent; background: linear-gradient(100deg,#a996ff 15%,#79e8da 85%); -webkit-background-clip: text; background-clip: text; }
+    .lead { margin: 1.5rem 0 2rem; color: #b5b5ce; font-size: 1.08rem; line-height: 1.7; }
+    form { display: grid; gap: 1.15rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    label { display: grid; gap: .55rem; color: #d7d5e9; font-size: .9rem; font-weight: 600; }
+    input, textarea { width: 100%; padding: .9rem 1rem; border: 1px solid rgba(255,255,255,.14); border-radius: 14px; outline: none; color: #f7f5ff; background: rgba(10,11,27,.4); font: inherit; transition: border-color .2s, box-shadow .2s; }
+    input::placeholder, textarea::placeholder { color: #77788f; }
+    input:focus, textarea:focus { border-color: #8f83ef; box-shadow: 0 0 0 3px rgba(143,131,239,.15); }
+    textarea { min-height: 145px; resize: vertical; }
+    button { justify-self: start; padding: .9rem 1.25rem; border: 0; border-radius: 999px; color: #111326; background: linear-gradient(100deg,#b5a5ff,#7ce9d8); font: inherit; font-weight: 800; cursor: pointer; transition: transform .2s, filter .2s; }
+    button:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .note { margin: .15rem 0 0; color: #85869f; font-size: .85rem; line-height: 1.5; }
+    footer { padding: 1.25rem 0; color: #77788f; text-align: center; font-size: .85rem; }
+    @media (max-width: 600px) { nav { align-items: flex-start; flex-direction: column; } .links a { padding: .55rem .75rem; } .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="index.html">✦ Hello Studio</a>
+      <div class="links"><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></div>
+    </nav>
+    <main>
+      <section class="card" aria-labelledby="contact-title">
+        <p class="eyebrow"><span class="spark" aria-hidden="true">✦</span> Say hello</p>
+        <h1 id="contact-title">Let’s <span>talk.</span></h1>
+        <p class="lead">Have a thought, a question, or just want to say hi? Drop a note below.</p>
+        <form action="mailto:hello@example.com" method="post" enctype="text/plain">
+          <div class="row">
+            <label for="name">Your name<input id="name" name="name" autocomplete="name" placeholder="Ada Lovelace" required /></label>
+            <label for="email">Email address<input id="email" name="email" type="email" autocomplete="email" placeholder="ada@example.com" required /></label>
+          </div>
+          <label for="message">Your message<textarea id="message" name="message" placeholder="What’s on your mind?" required></textarea></label>
+          <button type="submit">Send a message <span aria-hidden="true">↗</span></button>
+          <p class="note">This demo opens your email app to send the message. Replace hello@example.com with your email address to receive replies.</p>
+        </form>
+      </section>
+    </main>
+    <footer>Made with a little imagination.</footer>
+  </div>
+</body>
+</html>
